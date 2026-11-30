@@ -1,0 +1,12 @@
+.vs/
+*.vsidx
+*.suo
+*.user
+bin/
+obj/
+Debug/
+Release/
+.vscode/
+node_modules/
+Thumbs.db
+.DS_Store

@@ -1,0 +1,537 @@
+/* =========================
+   General Styling
+========================= */
+
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --background: #100d1b;
+    --panel: #21192f;
+    --purple: #6b478f;
+    --gold: #c8a66a;
+    --text: #f0e3cc;
+    --muted: #c5b4df;
+}
+
+body {
+    margin: 0;
+    font-family: Georgia, "Times New Roman", serif;
+    color: var(--text);
+    background: linear-gradient( rgba(16, 13, 27, 0.94), rgba(16, 13, 27, 0.94) ), url("images/celestial-background.jpg");
+    background-color: var(--background);
+    background-size: cover;
+    background-attachment: fixed;
+    line-height: 1.6;
+}
+
+h1, h2, h3 {
+    color: var(--gold);
+}
+
+button, input {
+    font: inherit;
+}
+
+/* =========================
+   Header
+========================= */
+
+header {
+    min-height: 320px;
+    background: linear-gradient( rgba(16, 13, 27, 0.35), rgba(16, 13, 27, 0.85) ), url("images/magic-book.jpg");
+    background-color: var(--panel);
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    border-bottom: 3px solid var(--gold);
+    padding: 40px 20px;
+}
+
+    header h1 {
+        font-size: clamp(2.2rem, 5vw, 3.5rem);
+        margin: 0;
+        text-shadow: 0 0 20px #6b478f;
+    }
+
+    header h2 {
+        color: var(--text);
+        font-weight: normal;
+    }
+
+    header p {
+        color: var(--muted);
+        font-style: italic;
+    }
+
+/* =========================
+   Main Content
+========================= */
+
+main {
+    max-width: 1200px;
+    margin: auto;
+    padding: 30px 20px;
+}
+
+.intro {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+    .intro p {
+        max-width: 750px;
+        margin: auto;
+    }
+
+/* =========================
+   Search Section
+========================= */
+
+.search-section {
+    background-color: var(--panel);
+    border: 1px solid var(--gold);
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 30px;
+}
+
+    .search-section h2 {
+        margin-top: 0;
+    }
+
+label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--gold);
+}
+
+.search-container {
+    display: flex;
+    gap: 10px;
+}
+
+#searchInput {
+    flex: 1;
+    min-width: 0;
+    padding: 14px;
+    background-color: var(--background);
+    color: var(--text);
+    border: 1px solid var(--gold);
+    border-radius: 6px;
+    font-size: 16px;
+}
+
+    #searchInput:focus {
+        outline: 2px solid var(--gold);
+        outline-offset: 2px;
+    }
+
+#searchButton {
+    background-color: var(--gold);
+    color: var(--background);
+    border: none;
+    border-radius: 6px;
+    padding: 12px 25px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+    #searchButton:hover {
+        background-color: #e5c58b;
+    }
+
+    #searchButton:disabled {
+        opacity: 0.6;
+        cursor: wait;
+    }
+
+.search-hint {
+    font-size: 14px;
+    color: var(--muted);
+    font-style: italic;
+}
+
+#searchMessage {
+    color: var(--gold);
+}
+
+/* =========================
+   Results and Details Layout
+========================= */
+
+.spell-container {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 25px;
+}
+
+.results-section,
+.details-section {
+    background-color: var(--panel);
+    border: 1px solid var(--gold);
+    border-radius: 12px;
+    padding: 25px;
+    min-height: 400px;
+    min-width: 0;
+}
+
+    .results-section h2,
+    .details-section h2 {
+        margin-top: 0;
+        border-bottom: 1px solid var(--purple);
+        padding-bottom: 10px;
+    }
+
+/* =========================
+   Search Results
+========================= */
+
+#resultCount {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+#spellResults {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+}
+
+    #spellResults li {
+        margin-bottom: 10px;
+    }
+
+.spell-item {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background-color: #30233e;
+    color: var(--text);
+    border: 1px solid var(--purple);
+    border-radius: 6px;
+    padding: 15px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+    .spell-item:hover,
+    .spell-item.active {
+        background-color: var(--purple);
+        border-color: var(--gold);
+    }
+
+    .spell-item:focus-visible,
+    #searchButton:focus-visible {
+        outline: 2px solid var(--gold);
+        outline-offset: 3px;
+    }
+
+/* =========================
+   Spell Details
+========================= */
+
+#spellDetails h3 {
+    font-size: 28px;
+    margin-bottom: 5px;
+}
+
+.spell-subtitle {
+    color: var(--muted);
+    font-style: italic;
+}
+
+.spell-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.info-box {
+    background-color: var(--background);
+    border-left: 3px solid var(--gold);
+    padding: 12px;
+    overflow-wrap: anywhere;
+}
+
+    .info-box strong {
+        display: block;
+        color: var(--gold);
+    }
+
+.spell-description {
+    border-top: 1px solid var(--purple);
+    margin-top: 20px;
+    padding-top: 15px;
+}
+
+.placeholder {
+    color: var(--muted);
+    font-style: italic;
+    text-align: center;
+    padding-top: 50px;
+}
+
+.error {
+    color: #ffaaaa;
+}
+
+/* =========================
+   Footer
+========================= */
+
+footer {
+    text-align: center;
+    background-color: var(--panel);
+    border-top: 2px solid var(--gold);
+    padding: 20px;
+    margin-top: 30px;
+    font-size: 14px;
+}
+
+    footer a {
+        color: var(--gold);
+    }
+
+        footer a:hover {
+            color: var(--text);
+        }
+
+/* =========================
+   Responsive Design
+========================= */
+
+@media screen and (max-width: 768px) {
+
+    .spell-container {
+        grid-template-columns: 1fr;
+    }
+
+    .search-container {
+        flex-direction: column;
+    }
+
+    .spell-info {
+        grid-template-columns: 1fr;
+    }
+
+    header {
+        min-height: 250px;
+    }
+
+    .results-section,
+    .details-section {
+        min-height: 200px;
+    }
+}
+
+
+/* =========================
+   Schools of Magic
+========================= */
+
+:root {
+    --abjuration: #60A5FA;
+    --conjuration: #C084FC;
+    --divination: #EABF58;
+    --enchantment: #F472B6;
+    --evocation: #F97348;
+    --illusion: #A78BFA;
+    --necromancy: #4ADE80;
+    --transmutation: #2DD4BF;
+}
+
+.abjuration {
+    --school-color: var(--abjuration);
+}
+
+.conjuration {
+    --school-color: var(--conjuration);
+}
+
+.divination {
+    --school-color: var(--divination);
+}
+
+.enchantment {
+    --school-color: var(--enchantment);
+}
+
+.evocation {
+    --school-color: var(--evocation);
+}
+
+.illusion {
+    --school-color: var(--illusion);
+}
+
+.necromancy {
+    --school-color: var(--necromancy);
+}
+
+.transmutation {
+    --school-color: var(--transmutation);
+}
+
+/* School of Magic Badge */
+
+.school-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--school-color, var(--gold));
+    border: 1px solid var(--school-color, var(--gold));
+    background-color: rgba(255, 255, 255, 0.04);
+    border-radius: 8px;
+    padding: 8px 15px;
+    margin: 10px 0;
+    font-weight: bold;
+}
+
+/* School of Magic Icon */
+
+.school-icon {
+    width: 42px;
+    height: 42px;
+    object-fit: contain;
+    flex-shrink: 0;
+    filter: drop-shadow( 0 0 5px var(--school-color, var(--gold)) );
+}
+
+/* Spell Title */
+
+.spell-title {
+    color: var(--school-color, var(--gold)) !important;
+    text-shadow: 0 0 12px var(--school-color, var(--gold));
+}
+
+/* Selected Spell Panel */
+
+#spellDetails {
+    --school-color: var(--gold);
+}
+
+    /* Override default detail colors */
+
+    #spellDetails .info-box {
+        border-left-color: var(--school-color);
+    }
+
+        #spellDetails .info-box strong {
+            color: var(--school-color);
+        }
+
+
+/* =========================
+   Personal Spellbook
+========================= */
+
+.favorites-section {
+    background-color: var(--panel);
+    border: 1px solid var(--gold);
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 30px;
+}
+
+    .favorites-section h2 {
+        margin-top: 0;
+    }
+
+#favoriteCount {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+#favoriteSpells {
+    display: grid;
+    grid-template-columns: repeat( auto-fit, minmax(220px, 1fr) );
+    gap: 15px;
+    list-style: none;
+    padding: 0;
+}
+
+.favorite-card {
+    background-color: var(--background);
+    border: 1px solid var(--school-color, var(--gold));
+    border-radius: 8px;
+    padding: 15px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+    .favorite-card .school-icon {
+        width: 35px;
+        height: 35px;
+    }
+
+.favorite-name {
+    background: none;
+    border: none;
+    color: var(--school-color, var(--gold));
+    cursor: pointer;
+    text-align: left;
+    flex: 1;
+    padding: 0;
+}
+
+    .favorite-name:hover {
+        text-decoration: underline;
+    }
+
+.favorite-button {
+    display: inline-block;
+    background-color: transparent;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    border-radius: 6px;
+    padding: 10px 18px;
+    margin: 10px 0;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+    .favorite-button:hover {
+        background-color: var(--gold);
+        color: var(--background);
+    }
+
+    .favorite-button.saved {
+        background-color: var(--gold);
+        color: var(--background);
+    }
+
+.remove-favorite {
+    background: transparent;
+    border: none;
+    color: #FFAAAA;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+    .remove-favorite:hover {
+        color: #FF5555;
+    }
+
+.favorite-empty {
+    color: var(--muted);
+    font-style: italic;
+}
+
+#favoriteMessage {
+    color: var(--gold);
+}
+
+.favorite-name:focus-visible,
+.favorite-button:focus-visible,
+.remove-favorite:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 4px;
+}
