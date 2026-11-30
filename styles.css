@@ -55,7 +55,7 @@ body {
     margin: 0;
     font-family: Georgia, 'Times New Roman', serif;
     color: var(--text);
-    background: linear-gradient(#100d1be8, #100d1be8), url('images/arcane-background.jpg') center / cover fixed;
+    background: linear-gradient(#100d1be8, #100d1be8), url('images/celestial-background.jpg') center / cover fixed;
     background-color: var(--background);
     line-height: 1.6;
 }
@@ -68,7 +68,7 @@ header {
     justify-content: center;
     text-align: center;
     padding: 40px 20px;
-    background: linear-gradient(#100d1b55, #100d1bd9), url('images/spellbook-banner.jpg') center / cover;
+    background: linear-gradient(#100d1b55, #100d1bd9), url('images/magic-book.jpg') center / cover;
     background-color: var(--panel);
     border-bottom: 3px solid var(--gold);
 }
