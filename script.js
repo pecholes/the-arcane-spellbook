@@ -388,9 +388,9 @@ function getSpellDetails(spellIndex) {
 function displaySpellDetails(spell) {
 
    
-const details = $("#spellDetails");
+    const details = $("#spellDetails");
 
-details.empty();
+    details.empty();
 
 // Determine the school of magic
 
@@ -407,20 +407,20 @@ details.css("--school-color", schoolColor);
 
 // Display spell name
 
-details.append(
+    details.append(
 
     $("<h3>")
         .addClass("spell-title")
         .text(spell.name)
 
-);
+    );
 
 
 // Determine spell level
 
-const level = spell.level === 0
-    ? "Cantrip"
-    : "Level " + spell.level;
+    const level = spell.level === 0
+        ? "Cantrip"
+        : "Level " + spell.level;
 
 
 // Create school of magic badge
@@ -458,9 +458,9 @@ const favoriteButton = $("<button>")
 
     });
 
-details.append(
+    details.append(
     $("<div>").append(favoriteButton)
-);
+    );
 
 updateFavoriteButton(spell.index);
 
