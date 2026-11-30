@@ -1,7 +1,3 @@
-/* =========================
-   General Styling
-========================= */
-
 * {
     box-sizing: border-box;
 }
@@ -13,64 +9,83 @@
     --gold: #c8a66a;
     --text: #f0e3cc;
     --muted: #c5b4df;
+    --abjuration: #60A5FA;
+    --conjuration: #C084FC;
+    --divination: #EABF58;
+    --enchantment: #F472B6;
+    --evocation: #F97348;
+    --illusion: #A78BFA;
+    --necromancy: #4ADE80;
+    --transmutation: #2DD4BF;
+}
+
+.abjuration {
+    --school-color: var(--abjuration);
+}
+
+.conjuration {
+    --school-color: var(--conjuration);
+}
+
+.divination {
+    --school-color: var(--divination);
+}
+
+.enchantment {
+    --school-color: var(--enchantment);
+}
+
+.evocation {
+    --school-color: var(--evocation);
+}
+
+.illusion {
+    --school-color: var(--illusion);
+}
+
+.necromancy {
+    --school-color: var(--necromancy);
+}
+
+.transmutation {
+    --school-color: var(--transmutation);
 }
 
 body {
     margin: 0;
-    font-family: Georgia, "Times New Roman", serif;
+    font-family: Georgia, 'Times New Roman', serif;
     color: var(--text);
-    background: linear-gradient( rgba(16, 13, 27, 0.94), rgba(16, 13, 27, 0.94) ), url("images/celestial-background.jpg");
+    background: linear-gradient(#100d1be8, #100d1be8), url('images/arcane-background.jpg') center / cover fixed;
     background-color: var(--background);
-    background-size: cover;
-    background-attachment: fixed;
     line-height: 1.6;
 }
 
-h1, h2, h3 {
-    color: var(--gold);
-}
-
-button, input {
-    font: inherit;
-}
-
-/* =========================
-   Header
-========================= */
-
 header {
     min-height: 320px;
-    background: linear-gradient( rgba(16, 13, 27, 0.35), rgba(16, 13, 27, 0.85) ), url("images/magic-book.jpg");
-    background-color: var(--panel);
-    background-size: cover;
-    background-position: center;
     display: flex;
+    flex-direction: column;
     align-items: center;
     justify-content: center;
     text-align: center;
-    border-bottom: 3px solid var(--gold);
     padding: 40px 20px;
+    background: linear-gradient(#100d1b55, #100d1bd9), url('images/spellbook-banner.jpg') center / cover;
+    background-color: var(--panel);
+    border-bottom: 3px solid var(--gold);
 }
 
-    header h1 {
-        font-size: clamp(2.2rem, 5vw, 3.5rem);
-        margin: 0;
-        text-shadow: 0 0 20px #6b478f;
-    }
+h1, h2, h3, h4 {
+    color: var(--gold);
+}
 
-    header h2 {
-        color: var(--text);
-        font-weight: normal;
-    }
+header h1 {
+    font-size: clamp(2.2rem, 5vw, 3.5rem);
+    margin: 0;
+    text-shadow: 0 0 20px var(--purple);
+}
 
-    header p {
-        color: var(--muted);
-        font-style: italic;
-    }
-
-/* =========================
-   Main Content
-========================= */
+header p {
+    margin: 5px;
+}
 
 main {
     max-width: 1200px;
@@ -83,32 +98,37 @@ main {
     margin-bottom: 30px;
 }
 
-    .intro p {
-        max-width: 750px;
-        margin: auto;
-    }
-
-/* =========================
-   Search Section
-========================= */
-
-.search-section {
-    background-color: var(--panel);
+.panel {
+    background: var(--panel);
     border: 1px solid var(--gold);
     border-radius: 12px;
     padding: 25px;
-    margin-bottom: 30px;
+    margin-bottom: 25px;
+    min-width: 0;
 }
 
-    .search-section h2 {
+    .panel h2 {
         margin-top: 0;
     }
 
 label {
     display: block;
-    margin-bottom: 8px;
     color: var(--gold);
+    margin-bottom: 8px;
 }
+
+button, input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+    button:focus-visible, input:focus-visible, a:focus-visible {
+        outline: 2px solid var(--gold);
+        outline-offset: 3px;
+    }
 
 .search-container {
     display: flex;
@@ -123,13 +143,7 @@ label {
     color: var(--text);
     border: 1px solid var(--gold);
     border-radius: 6px;
-    font-size: 16px;
 }
-
-    #searchInput:focus {
-        outline: 2px solid var(--gold);
-        outline-offset: 2px;
-    }
 
 #searchButton {
     background: var(--gold);
@@ -138,8 +152,6 @@ label {
     border-radius: 6px;
     padding: 12px 25px;
     font-weight: bold;
-    cursor: pointer;
-    transition: background-color 0.3s;
 }
 
     #searchButton:hover {
@@ -160,7 +172,6 @@ label {
     color: var(--gold);
 }
 
-/* =========================
 .spell-container {
     display: grid;
     grid-template-columns: 1fr 2fr;
@@ -170,7 +181,6 @@ label {
 
 .results-section, .details-section {
     min-height: 400px;
-    min-width: 0;
 }
 
     .results-section h2, .details-section h2 {
@@ -207,7 +217,7 @@ label {
     color: var(--school-color, var(--gold));
     font-size: 2rem;
     margin: 0 0 10px;
-    }
+}
 
 .school-legend, #favoriteSpells {
     display: grid;
@@ -278,7 +288,7 @@ label {
     border: 1px solid var(--school-color, var(--gold));
     border-radius: 8px;
     padding: 12px;
-    }
+}
 
 .favorite-name {
     flex: 1;
@@ -306,7 +316,6 @@ label {
     background: transparent;
     color: var(--gold);
     border: 1px solid var(--gold);
-    color: var(--gold);
     border-radius: 6px;
     padding: 10px 18px;
     margin: 15px 0;
@@ -332,7 +341,7 @@ footer {
 @media (max-width: 768px) {
     .spell-container, .spell-info {
         grid-template-columns: 1fr;
-}
+    }
 
     .search-container {
         flex-direction: column;
@@ -340,14 +349,13 @@ footer {
 
     .panel {
         padding: 18px;
-}
+    }
 
     header {
         min-height: 250px;
-}
+    }
 
     .results-section, .details-section {
         min-height: 200px;
     }
 }
-
